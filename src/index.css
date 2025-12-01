@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-acop-blue: #0066CC;
+  --color-acop-blue-light: #3385D6;
+  --color-acop-blue-dark: #004C99;
+  --color-acop-green: #00CC66;
+  --color-acop-green-light: #33D685;
+  --color-acop-green-dark: #00994C;
+  --color-acop-bg: #F0F4F8;
+
+  --font-sans: 'Outfit', 'Inter', sans-serif;
+  
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 15px rgba(0, 102, 204, 0.3);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--color-acop-bg);
+    color: #1f2937; /* gray-800 */
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #d1d5db; /* gray-300 */
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af; /* gray-400 */
+}
